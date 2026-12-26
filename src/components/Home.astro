@@ -1,0 +1,155 @@
+---
+import { readFileSync, existsSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import Base from '../layouts/Base.astro';
+import { strings, type Lang } from '../i18n';
+import meta from '../data/meta.json';
+import example from '../data/example.json';
+import { NICE_CLASSES } from '../data/classes';
+import { light, pack, ready, search } from '../lib/engine';
+import { parseDetail, parseNames } from '../lib/match';
+import { classLabel, formatDate, formatNumber, renderHit, renderLegend, verdictText, type HitView } from '../lib/render';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings[lang];
+const path = lang === 'es' ? '/' : '/en/';
+
+// The example shown on the page is a real search, run at build time against the real index.
+let shown: { hit: HitView; word: string; title: string; lamp: string } | null = null;
+const file = (kind: string) => `public/data/${kind}${String(example.cls).padStart(2, '0')}.bin`;
+if (existsSync(file('c'))) {
+  const { names } = parseNames(gunzipSync(readFileSync(file('c'))).toString('utf8'));
+  const details = existsSync(file('d')) ? gunzipSync(readFileSync(file('d'))).toString('utf8').split('\n') : [];
+  const found = search(ready(example.name), pack(names), 40);
+  const best = found.find((m) => names[m.index] === example.expect);
+  if (best) {
+    const hit: HitView = { cls: example.cls, name: names[best.index], level: best.level, reason: best.reason, sound: best.sound, look: best.look, detail: parseDetail(details[best.index]) };
+    const lamp = light([best]);
+    const v = verdictText(t, { light: lamp, own: [hit], related: [] });
+    shown = { hit, word: v.word, title: v.title, lamp };
+  }
+}
+
+const cutoff = formatDate(meta.cutoff, t);
+const num = (n: number) => formatNumber(n, lang);
+const cover = t.cover({ entries: num(meta.names), names: num(meta.distinctNames), regs: num(meta.registrationFiles), grace: num(meta.expiredInGrace), apps: num(meta.applicationFiles), slogans: num(meta.kinds.slogan), date: cutoff });
+---
+<Base lang={lang} title={t.title} description={t.description} path={path}>
+  <a class="skip" href="#buscador">{t.skip}</a>
+
+  <header class="top">
+    <a class="wordmark" href={path} aria-label={t.brand}>
+      <span class="wordmark__lamps" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="wordmark__text">{t.brand}</span>
+      <span class="wordmark__by">{t.by}</span>
+    </a>
+    <a class="lang" href={t.otherLangHref} hreflang={lang === 'es' ? 'en' : 'es-MX'} lang={lang === 'es' ? 'en' : 'es'}>{t.otherLang}</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__copy">
+        <h1>{t.h1a} <span class="h1__b">{t.h1b}</span></h1>
+        <p class="lead">{t.lead}</p>
+
+        <form id="buscador" class="ask" novalidate autocomplete="off">
+          <div class="field">
+            <label for="nombre">{t.nameLabel}</label>
+            <input id="nombre" name="n" type="text" inputmode="text" maxlength="100" spellcheck="false" autocapitalize="words" placeholder={t.namePlaceholder} required />
+          </div>
+
+          <div class="field field--biz">
+            <label for="giro">{t.bizLabel}</label>
+            <ul class="chips" id="elegidas" aria-live="polite"></ul>
+            <input id="giro" type="text" role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list" placeholder={t.bizPlaceholder} />
+            <ul class="suggest" id="sugerencias" role="listbox" hidden></ul>
+            <p class="help" id="giro-ayuda">{t.bizHelp}</p>
+            <ul class="quick" aria-label={t.bizLabel}>
+              {t.quick.map(([n, label]) => (
+                <li><button type="button" class="quick__btn" data-cls={n} title={classLabel(n, lang)}><span>{n}</span>{label}</button></li>
+              ))}
+            </ul>
+            <details class="all">
+              <summary>{t.bizAll}</summary>
+              <ul class="all__list">
+                {NICE_CLASSES.map((c) => (
+                  <li><button type="button" class="all__btn" data-cls={c.n}><span>{c.n}</span>{c[lang]}</button></li>
+                ))}
+              </ul>
+            </details>
+          </div>
+
+          <p class="form-error" id="aviso" role="alert" hidden></p>
+          <button class="go" type="submit">{t.check}</button>
+        </form>
+      </div>
+
+      <div class="signal" id="semaforo" data-light="off">
+        <div class="signal__housing" aria-hidden="true">
+          <span class="lamp lamp--red"></span>
+          <span class="lamp lamp--amber"></span>
+          <span class="lamp lamp--green"></span>
+        </div>
+        <div class="signal__say" id="veredicto" aria-live="polite">
+          <p class="signal__word">{t.idleTitle}</p>
+          <p class="signal__title">{t.idleText}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="result" id="resultado" hidden></section>
+
+    {shown && (
+      <section class="example" aria-labelledby="ejemplo-t">
+        <h2 class="example__lead" id="ejemplo-t">{t.exampleLead(example.name, `${example.cls} (${classLabel(example.cls, lang)})`)}</h2>
+        <div class="example__box">
+          <p class={`example__verdict example__verdict--${shown.lamp}`}><strong>{shown.word}.</strong> {shown.title}.</p>
+          <Fragment set:html={renderLegend(t)} />
+          <ol class="hits" set:html={renderHit(t, lang, example.name, shown.hit)} />
+        </div>
+        <a class="example__try" href={`${path}#n=${encodeURIComponent(example.name)}&c=${example.cls}`} data-try>{t.tryIt} →</a>
+      </section>
+    )}
+
+    <section class="how" aria-labelledby="como-t">
+      <h2 id="como-t">{t.howTitle}</h2>
+      <ol class="how__list">
+        {t.how.map((h, i) => (
+          <li><span class="how__n">{i + 1}</span><h3>{h.t}</h3><p>{h.d}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="facts" aria-label={t.coverTitle}>
+      <article>
+        <h2>{t.coverTitle}</h2>
+        <p>{cover}</p>
+      </article>
+      <article>
+        <h2>{t.privacyTitle}</h2>
+        <p>{t.privacy}</p>
+      </article>
+      <article>
+        <h2>{t.blindTitle}</h2>
+        <ul>{t.blind.map((b) => <li>{b}</li>)}</ul>
+        <p class="disclaimer">{t.disclaimer}</p>
+      </article>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-t">
+      <h2 id="cta-t">{t.ctaTitle}</h2>
+      <p>{t.ctaText}</p>
+      <a class="cta__btn" href="https://cuidatumarca.com/vigilancia?utm_source=semaforo&utm_medium=herramienta" rel="noopener">{t.ctaButton} →</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>{t.footSource}</p>
+    <p><a href="https://github.com/McMutteer/semaforo-de-marca" rel="noopener">{t.footCode}</a> · {t.footMade}</p>
+  </footer>
+
+  <script>
+    import '../scripts/app.ts';
+  </script>
+</Base>

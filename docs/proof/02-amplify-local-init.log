@@ -1,0 +1,6 @@
+# note: the Windows user folder in the paths below is written as <user>; nothing else was edited
+# 2026-12-26T07:36:30Z  aws amplifygen3 local init --app semaforo-de-marca --skip-install
+Using an AI coding agent? Install the Amplify Gen 3 skill so the agent knows the Gen 3 commands and config:
+  aws agent-toolkit add-skill --skill-name aws-amplify
+{"ok": true, "data": {"app": "semaforo-de-marca", "type": "frontend-only", "config": "amplify.jsonc (created)", "path": "C:\\Users\\<user>\\proyectos\\semaforo-de-marca\\.claude\\worktrees\\construir"}, "next_steps": ["aws amplifygen3 deploy"]}
+exit=0

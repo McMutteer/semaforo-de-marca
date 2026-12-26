@@ -1,0 +1,37 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '../styles/global.css';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang; title: string; description: string; path: string }
+const { lang, title, description, path } = Astro.props;
+const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
+const other = lang === 'es' ? '/en/' : '/';
+---
+<!doctype html>
+<html lang={lang === 'es' ? 'es-MX' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1a1410" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {site && <link rel="canonical" href={site + path} />}
+    {site && <link rel="alternate" hreflang="es-MX" href={site + '/'} />}
+    {site && <link rel="alternate" hreflang="en" href={site + '/en/'} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {site && <meta property="og:url" content={site + path} />}
+    {site && <meta property="og:image" content={site + '/og.png'} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="prefetch" href={other} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

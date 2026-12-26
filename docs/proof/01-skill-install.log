@@ -1,0 +1,19 @@
+# note: the Windows user folder in the paths below is written as <user>; nothing else was edited
+# 2026-12-26T06:47:44Z  aws --version
+aws-cli/2.44.8 Python/3.14.10 Windows/10 exe/AMD64
+
+# aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code
+  Installed aws-amplify (v3) to Claude Code — C:\Users\<user>\proyectos\semaforo-de-marca/.claude/skills.
+exit=0
+
+# aws agent-toolkit list-installed-skills --agent claude-code
+{
+    "skills": [
+        {
+            "agent": "Claude Code",
+            "name": "aws-amplify",
+            "path": "C:\\Users\\<user>\\proyectos\\semaforo-de-marca/.claude/skills\\aws-amplify\\SKILL.md"
+        }
+    ]
+}
+

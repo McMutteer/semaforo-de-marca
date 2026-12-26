@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+data-raw/
+.env*
+.secrets/
+amplify.local.json
+*.log.tmp
+.DS_Store
+docs/reglas-*.md
+.claude/skills/aws-amplify/SKILL.md
+.claude/skills/aws-amplify/references/
+.claude/worktrees/
+.aws/
+video/
