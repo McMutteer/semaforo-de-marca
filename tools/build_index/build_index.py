@@ -159,6 +159,27 @@ def main() -> int:
                     if which == "filed":
                         g[2] = "p" + date
 
+    # What nobody can register and IMPI shows in the same search. Marks declared famous reach beyond their class: they
+    # go in all 45, marked "F" (a caution, not a stop). Reserved names of medicines go in their own class. In the details,
+    # the date says which: "F" or "I". They never replace a registration or an application with the same name.
+    protected = {"famous": 0, "inn": 0}
+    for code, which in (("F", "famous"), ("I", "inn")):
+        path = RAW / "protected" / f"{which}.tsv"
+        if not path.is_file():
+            continue
+        with path.open(encoding="utf-8") as f:
+            header = f.readline().rstrip("\n").split("\t")
+            for line in f:
+                row = dict(zip(header, line.rstrip("\n").split("\t")))
+                name = clean(row["Denominación"])
+                if name in NO_NAME or len(re.sub(r"\W", "", name)) < 3:
+                    continue
+                for n in (range(1, 46) if code == "F" else classes(row["Clase(s)"])):
+                    if name not in groups[n]:
+                        groups[n][name] = [0, 1, code, row["Expediente"].strip(), "", False, code == "I", False]
+                        all_names.add(name)
+                        protected[which] += 1
+
     OUT.mkdir(parents=True, exist_ok=True)
     per_class = {}
     total_names = 0
@@ -168,7 +189,7 @@ def main() -> int:
         details = []
         for name in sorted(groups[n]):
             reg, app, date, exp, regno, _, recent, _ = groups[n][name]
-            lines.append(f"{name}\t0" if not recent else name if reg + app < 3 else f"{name}\t{reg + app}")
+            lines.append(f"{name}\tF" if date == "F" else f"{name}\t0" if not recent else name if reg + app < 3 else f"{name}\t{reg + app}")
             details.append(f"{reg}\t{app}\t{exp}\t{regno}\t{date}")
         blob = ("\n".join(lines) + "\n").encode("utf-8")
         # mtime=0 keeps the output byte-identical between runs on the same input
@@ -196,6 +217,8 @@ def main() -> int:
         # applications filed more than OLD_YEARS ago (before this month) that IMPI still lists as pending
         "oldBefore": old_before,
         "oldApplicationFiles": len(old_files),
+        # entries added from the lists of marks declared famous (all classes) and reserved names of medicines
+        "protected": protected,
         # one entry = one name in one class; a filing that covers two classes counts twice
         "registrations": stats["registrations"],
         "applications": stats["applications"],
