@@ -16,6 +16,10 @@ Two passes:
             months ago, which covers the renewal grace period, to eleven years ahead)
   filings   every application published for opposition in the window (default: last 12
             months). Rows without a registration number are applications on file.
+  pending   older applications that IMPI still lists as pending ("En trámite") and that have
+            no registration number, by the month they were published for opposition. Without
+            them the light said green to names already applied for: many Madrid designations
+            wait two years or more (found on 29 December 2026).
 
 Usage:
     python fetch_impi.py live    [--from YYYY-MM] [--to YYYY-MM]
@@ -45,7 +49,8 @@ API = "/ApiBusquedaMarcas"
 PAUSE_SECONDS = 4.0
 OUT = pathlib.Path(__file__).resolve().parents[2] / "data-raw"
 
-FIELD = {"live": "FECHA_VIGENCIA", "filings": "FECHA_GACETA_OPOSICION"}
+FIELD = {"live": "FECHA_VIGENCIA", "filings": "FECHA_GACETA_OPOSICION", "pending": "FECHA_GACETA_OPOSICION"}
+PENDING = {"Type": 0, "Field": "FT_ESTATUS_SOLICITUD", "Operator": 0, "Value": "1", "Threshold": None}
 # Columns we keep, by the header text of IMPI's spreadsheet.
 KEEP = ["Expediente", "Tipo de solicitud", "Tipo de marca", "Denominación", "Registro",
         "Clase(s)", "Fecha de registro", "Vigencia"]
@@ -82,10 +87,10 @@ def open_session() -> str:
     raise ConnectionError(f"Marcanet 2.0 does not answer ({last})")
 
 
-def export(field: str, first: dt.date, last: dt.date) -> bytes:
+def export(field: str, first: dt.date, last: dt.date, extra: list | None = None) -> bytes:
     body = {"SearchGroup": {"GroupOperator": 0, "SubGroups": [], "Conditions": [
         {"Type": 0, "Field": field, "Operator": 3,  # 3 = between
-         "Value": f"{first.isoformat()},{last.isoformat()}", "Threshold": None}]},
+         "Value": f"{first.isoformat()},{last.isoformat()}", "Threshold": None}, *(extra or [])]},
         "OrderBy": None, "NumeroPagina": 1, "LargoPagina": 100}
     req = urllib.request.Request(_base + API + "/api/search/advanced-unified/export",
                                  data=json.dumps(body).encode(), headers=_headers, method="POST")
@@ -135,7 +140,7 @@ def ym(text: str) -> dt.date:
 def main() -> int:
     today = dt.date.today()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("which", choices=["live", "filings"])
+    ap.add_argument("which", choices=["live", "filings", "pending"])
     ap.add_argument("--from", dest="start", type=ym)
     ap.add_argument("--to", dest="end", type=ym)
     a = ap.parse_args()
@@ -157,7 +162,7 @@ def main() -> int:
         last = dt.date(y, m, calendar.monthrange(y, m)[1])
         for attempt in (1, 2, 3):
             try:
-                data = export(FIELD[a.which], first, last)
+                data = export(FIELD[a.which], first, last, [PENDING] if a.which == "pending" else None)
                 break
             except Exception as e:  # noqa: BLE001 - report and retry with a fresh session
                 print(f"{y}-{m:02d}: attempt {attempt} failed ({type(e).__name__}: {e})", flush=True)
@@ -174,6 +179,8 @@ def main() -> int:
         with tmp.open("w", encoding="utf-8", newline="\n") as f:
             f.write("\t".join(KEEP) + "\n")
             for r in rows(data):
+                if a.which == "pending" and r[KEEP.index("Registro")] not in ("", "0", "-1"):
+                    continue  # already registered: the "live" pass has it
                 f.write("\t".join(r) + "\n")
                 n += 1
         tmp.replace(target)

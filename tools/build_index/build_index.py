@@ -1,6 +1,6 @@
 """Turn the monthly listings of fetch_impi.py into the index the browser searches.
 
-Input : data-raw/live/*.tsv and data-raw/filings/*.tsv
+Input : data-raw/live/*.tsv, data-raw/filings/*.tsv and data-raw/pending/*.tsv
 Output: public/data/cNN.bin  one gzip file per Nice class (01..45): one mark name per line,
                              followed by a tab and the number of filings when three or more
                              filings carry exactly that name. This is all the browser needs to
@@ -77,9 +77,9 @@ def main() -> int:
     groups: dict[int, dict[str, list]] = {n: {} for n in range(1, 46)}
     stats = {"rows": 0, "noName": 0, "noClass": 0, "otherKind": 0, "duplicates": 0,
              "registrations": 0, "applications": 0, "kinds": {k: 0 for k in KINDS.values()}}
-    months = {"live": [], "filings": []}
+    months = {"live": [], "filings": [], "pending": []}
 
-    for which in ("live", "filings"):
+    for which in ("live", "filings", "pending"):
         folder = RAW / which
         if not folder.is_dir():
             continue
@@ -160,6 +160,8 @@ def main() -> int:
                  "to": months["live"][-1] if months["live"] else None},
         "filings": {"field": "date published for opposition", "from": months["filings"][0] if months["filings"] else None,
                     "to": months["filings"][-1] if months["filings"] else None},
+        "pending": {"field": "date published for opposition, still pending on the cutoff day", "from": months["pending"][0] if months["pending"] else None,
+                    "to": months["pending"][-1] if months["pending"] else None},
         # one entry = one name in one class; a filing that covers two classes counts twice
         "registrations": stats["registrations"],
         "applications": stats["applications"],

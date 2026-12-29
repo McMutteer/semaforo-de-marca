@@ -1,5 +1,5 @@
 {
- "cutoff": "2026-12-26",
+ "cutoff": "2026-12-29",
  "source": "IMPI, Marcanet 2.0 (https://marcanet2.impi.gob.mx)",
  "live": {
   "field": "expiry date",
@@ -11,379 +11,384 @@
   "from": "2025-12",
   "to": "2026-12"
  },
+ "pending": {
+  "field": "date published for opposition, still pending on the cutoff day",
+  "from": "2022-01",
+  "to": "2025-11"
+ },
  "registrations": 1830298,
- "applications": 150670,
- "names": 1750395,
+ "applications": 342619,
+ "names": 1909924,
  "registrationFiles": 1787885,
- "applicationFiles": 150670,
- "distinctNames": 1157283,
- "expiredInGrace": 67073,
- "bytes": 29889404,
+ "applicationFiles": 342619,
+ "distinctNames": 1266132,
+ "expiredInGrace": 67228,
+ "bytes": 32062027,
  "kinds": {
-  "mark": 1910689,
-  "slogan": 69141,
-  "tradename": 1138
+  "mark": 2098482,
+  "slogan": 72099,
+  "tradename": 2336
  },
  "classes": {
   "1": {
-   "names": 38865,
-   "bytes": 194708,
-   "detailBytes": 422881,
-   "plainBytes": 473771,
+   "names": 41429,
+   "bytes": 208874,
+   "detailBytes": 442557,
+   "plainBytes": 511656,
    "registrations": 40515,
-   "applications": 2588
+   "applications": 5595
   },
   "2": {
-   "names": 9826,
-   "bytes": 51428,
-   "detailBytes": 108672,
-   "plainBytes": 121330,
+   "names": 10406,
+   "bytes": 54553,
+   "detailBytes": 113044,
+   "plainBytes": 129244,
    "registrations": 10605,
-   "applications": 520
+   "applications": 1229
   },
   "3": {
-   "names": 61786,
-   "bytes": 363062,
-   "detailBytes": 671137,
-   "plainBytes": 905496,
+   "names": 67106,
+   "bytes": 392197,
+   "detailBytes": 711600,
+   "plainBytes": 984997,
    "registrations": 62963,
-   "applications": 5936
+   "applications": 12203
   },
   "4": {
-   "names": 11848,
-   "bytes": 70605,
-   "detailBytes": 129162,
-   "plainBytes": 169390,
+   "names": 12689,
+   "bytes": 75463,
+   "detailBytes": 135475,
+   "plainBytes": 182547,
    "registrations": 12953,
-   "applications": 985
+   "applications": 1980
   },
   "5": {
-   "names": 91856,
-   "bytes": 457618,
-   "detailBytes": 1002104,
-   "plainBytes": 1112835,
+   "names": 97914,
+   "bytes": 488093,
+   "detailBytes": 1048911,
+   "plainBytes": 1196383,
    "registrations": 95993,
-   "applications": 6853
+   "applications": 14117
   },
   "6": {
-   "names": 16819,
-   "bytes": 88513,
-   "detailBytes": 186805,
-   "plainBytes": 207377,
+   "names": 17809,
+   "bytes": 94473,
+   "detailBytes": 194498,
+   "plainBytes": 223262,
    "registrations": 18485,
-   "applications": 1143
+   "applications": 2385
   },
   "7": {
-   "names": 25368,
-   "bytes": 123915,
-   "detailBytes": 280711,
-   "plainBytes": 289130,
+   "names": 27047,
+   "bytes": 132781,
+   "detailBytes": 293687,
+   "plainBytes": 312448,
    "registrations": 27831,
-   "applications": 2231
+   "applications": 4448
   },
   "8": {
-   "names": 9182,
-   "bytes": 47375,
-   "detailBytes": 102225,
-   "plainBytes": 104125,
+   "names": 9609,
+   "bytes": 49662,
+   "detailBytes": 105652,
+   "plainBytes": 109476,
    "registrations": 10189,
-   "applications": 757
+   "applications": 1320
   },
   "9": {
-   "names": 98518,
-   "bytes": 520910,
-   "detailBytes": 1072796,
-   "plainBytes": 1279809,
+   "names": 104585,
+   "bytes": 551730,
+   "detailBytes": 1120333,
+   "plainBytes": 1363030,
    "registrations": 106276,
-   "applications": 9715
+   "applications": 17912
   },
   "10": {
-   "names": 20531,
-   "bytes": 106365,
-   "detailBytes": 224980,
-   "plainBytes": 250119,
+   "names": 21864,
+   "bytes": 113735,
+   "detailBytes": 235360,
+   "plainBytes": 269772,
    "registrations": 21253,
-   "applications": 1854
+   "applications": 3498
   },
   "11": {
-   "names": 23421,
-   "bytes": 117343,
-   "detailBytes": 260141,
-   "plainBytes": 273193,
+   "names": 24884,
+   "bytes": 125209,
+   "detailBytes": 271612,
+   "plainBytes": 293429,
    "registrations": 25799,
-   "applications": 1694
+   "applications": 3578
   },
   "12": {
-   "names": 24160,
-   "bytes": 119956,
-   "detailBytes": 264322,
-   "plainBytes": 284464,
+   "names": 26399,
+   "bytes": 131056,
+   "detailBytes": 281201,
+   "plainBytes": 314478,
    "registrations": 26068,
-   "applications": 2173
+   "applications": 5212
   },
   "13": {
-   "names": 1279,
-   "bytes": 7313,
-   "detailBytes": 14495,
-   "plainBytes": 14999,
+   "names": 1334,
+   "bytes": 7655,
+   "detailBytes": 14937,
+   "plainBytes": 15863,
    "registrations": 1377,
-   "applications": 80
+   "applications": 157
   },
   "14": {
-   "names": 16862,
-   "bytes": 100076,
-   "detailBytes": 186009,
-   "plainBytes": 230176,
+   "names": 18285,
+   "bytes": 108060,
+   "detailBytes": 196859,
+   "plainBytes": 251145,
    "registrations": 17546,
-   "applications": 1319
+   "applications": 2983
   },
   "15": {
-   "names": 1911,
-   "bytes": 10805,
-   "detailBytes": 21879,
-   "plainBytes": 21863,
+   "names": 2020,
+   "bytes": 11509,
+   "detailBytes": 22721,
+   "plainBytes": 23521,
    "registrations": 2011,
-   "applications": 116
+   "applications": 249
   },
   "16": {
-   "names": 41034,
-   "bytes": 272394,
-   "detailBytes": 454560,
-   "plainBytes": 674173,
+   "names": 43337,
+   "bytes": 287176,
+   "detailBytes": 472762,
+   "plainBytes": 713686,
    "registrations": 45553,
-   "applications": 2524
+   "applications": 5316
   },
   "17": {
-   "names": 10549,
-   "bytes": 53442,
-   "detailBytes": 117233,
-   "plainBytes": 124264,
+   "names": 11015,
+   "bytes": 56057,
+   "detailBytes": 120956,
+   "plainBytes": 130978,
    "registrations": 11646,
-   "applications": 642
+   "applications": 1224
   },
   "18": {
-   "names": 17948,
-   "bytes": 100684,
-   "detailBytes": 198330,
-   "plainBytes": 223855,
+   "names": 19219,
+   "bytes": 107202,
+   "detailBytes": 208218,
+   "plainBytes": 239898,
    "registrations": 19472,
-   "applications": 1492
+   "applications": 3061
   },
   "19": {
-   "names": 12813,
-   "bytes": 73556,
-   "detailBytes": 141361,
-   "plainBytes": 181816,
+   "names": 13698,
+   "bytes": 78835,
+   "detailBytes": 148262,
+   "plainBytes": 196908,
    "registrations": 13751,
-   "applications": 790
+   "applications": 1856
   },
   "20": {
-   "names": 20333,
-   "bytes": 112888,
-   "detailBytes": 224040,
-   "plainBytes": 261407,
+   "names": 21892,
+   "bytes": 121793,
+   "detailBytes": 236052,
+   "plainBytes": 285063,
    "registrations": 21321,
-   "applications": 1630
+   "applications": 3493
   },
   "21": {
-   "names": 22372,
-   "bytes": 124359,
-   "detailBytes": 246586,
-   "plainBytes": 283447,
+   "names": 23694,
+   "bytes": 131865,
+   "detailBytes": 256995,
+   "plainBytes": 302446,
    "registrations": 24433,
-   "applications": 1702
+   "applications": 3375
   },
   "22": {
-   "names": 3497,
-   "bytes": 19259,
-   "detailBytes": 39448,
-   "plainBytes": 40180,
+   "names": 3649,
+   "bytes": 20203,
+   "detailBytes": 40658,
+   "plainBytes": 42435,
    "registrations": 3883,
-   "applications": 203
+   "applications": 382
   },
   "23": {
-   "names": 2428,
-   "bytes": 12645,
-   "detailBytes": 27377,
-   "plainBytes": 26542,
+   "names": 2508,
+   "bytes": 13140,
+   "detailBytes": 28081,
+   "plainBytes": 27689,
    "registrations": 2684,
-   "applications": 86
+   "applications": 178
   },
   "24": {
-   "names": 9482,
-   "bytes": 55950,
-   "detailBytes": 105411,
-   "plainBytes": 125793,
+   "names": 10129,
+   "bytes": 59823,
+   "detailBytes": 110424,
+   "plainBytes": 135465,
    "registrations": 10058,
-   "applications": 678
+   "applications": 1447
   },
   "25": {
-   "names": 75124,
-   "bytes": 438981,
-   "detailBytes": 824283,
-   "plainBytes": 1049376,
+   "names": 82996,
+   "bytes": 481315,
+   "detailBytes": 883723,
+   "plainBytes": 1160332,
    "registrations": 78632,
-   "applications": 6101
+   "applications": 15501
   },
   "26": {
-   "names": 4151,
-   "bytes": 24859,
-   "detailBytes": 46379,
-   "plainBytes": 52838,
+   "names": 4356,
+   "bytes": 26176,
+   "detailBytes": 47953,
+   "plainBytes": 56003,
    "registrations": 4402,
-   "applications": 292
+   "applications": 531
   },
   "27": {
-   "names": 3348,
-   "bytes": 19294,
-   "detailBytes": 37679,
-   "plainBytes": 41278,
+   "names": 3463,
+   "bytes": 19895,
+   "detailBytes": 38630,
+   "plainBytes": 42751,
    "registrations": 3694,
-   "applications": 231
+   "applications": 378
   },
   "28": {
-   "names": 27638,
-   "bytes": 158993,
-   "detailBytes": 302492,
-   "plainBytes": 371204,
+   "names": 29602,
+   "bytes": 169727,
+   "detailBytes": 317363,
+   "plainBytes": 399536,
    "registrations": 29012,
-   "applications": 2466
+   "applications": 4811
   },
   "29": {
-   "names": 40382,
-   "bytes": 256437,
-   "detailBytes": 440686,
-   "plainBytes": 672899,
+   "names": 44224,
+   "bytes": 281003,
+   "detailBytes": 469670,
+   "plainBytes": 744106,
    "registrations": 44526,
-   "applications": 3435
+   "applications": 8139
   },
   "30": {
-   "names": 77412,
-   "bytes": 487708,
-   "detailBytes": 840942,
-   "plainBytes": 1295218,
+   "names": 86573,
+   "bytes": 543802,
+   "detailBytes": 908661,
+   "plainBytes": 1459695,
    "registrations": 82347,
-   "applications": 6918
+   "applications": 17668
   },
   "31": {
-   "names": 21188,
-   "bytes": 128342,
-   "detailBytes": 232687,
-   "plainBytes": 318133,
+   "names": 23113,
+   "bytes": 140596,
+   "detailBytes": 247249,
+   "plainBytes": 351959,
    "registrations": 22224,
-   "applications": 1571
+   "applications": 3852
   },
   "32": {
-   "names": 26215,
-   "bytes": 160148,
-   "detailBytes": 285568,
-   "plainBytes": 408636,
+   "names": 28849,
+   "bytes": 175300,
+   "detailBytes": 305356,
+   "plainBytes": 451957,
    "registrations": 29266,
-   "applications": 2048
+   "applications": 5198
   },
   "33": {
-   "names": 44004,
-   "bytes": 252510,
-   "detailBytes": 480856,
-   "plainBytes": 656417,
+   "names": 52339,
+   "bytes": 299317,
+   "detailBytes": 540445,
+   "plainBytes": 792584,
    "registrations": 46681,
-   "applications": 3973
+   "applications": 14080
   },
   "34": {
-   "names": 5094,
-   "bytes": 28315,
-   "detailBytes": 55880,
-   "plainBytes": 69062,
+   "names": 5395,
+   "bytes": 29705,
+   "detailBytes": 58253,
+   "plainBytes": 72678,
    "registrations": 5764,
-   "applications": 240
+   "applications": 624
   },
   "35": {
-   "names": 227598,
-   "bytes": 1511019,
-   "detailBytes": 2466217,
-   "plainBytes": 4018706,
+   "names": 247548,
+   "bytes": 1635410,
+   "detailBytes": 2619043,
+   "plainBytes": 4380571,
    "registrations": 236220,
-   "applications": 19355
+   "applications": 43722
   },
   "36": {
-   "names": 67383,
-   "bytes": 436880,
-   "detailBytes": 727529,
-   "plainBytes": 1237719,
+   "names": 74403,
+   "bytes": 477723,
+   "detailBytes": 780072,
+   "plainBytes": 1367310,
    "registrations": 70840,
-   "applications": 5440
+   "applications": 13876
   },
   "37": {
-   "names": 44492,
-   "bytes": 282687,
-   "detailBytes": 485253,
-   "plainBytes": 755836,
+   "names": 48734,
+   "bytes": 309306,
+   "detailBytes": 517391,
+   "plainBytes": 838599,
    "registrations": 46214,
-   "applications": 3756
+   "applications": 8739
   },
   "38": {
-   "names": 30446,
-   "bytes": 198319,
-   "detailBytes": 332541,
-   "plainBytes": 504321,
+   "names": 32527,
+   "bytes": 210694,
+   "detailBytes": 348778,
+   "plainBytes": 538813,
    "registrations": 33016,
-   "applications": 1815
+   "applications": 4287
   },
   "39": {
-   "names": 36244,
-   "bytes": 238398,
-   "detailBytes": 394597,
-   "plainBytes": 630846,
+   "names": 39727,
+   "bytes": 260482,
+   "detailBytes": 421107,
+   "plainBytes": 697802,
    "registrations": 37934,
-   "applications": 3090
+   "applications": 7311
   },
   "40": {
-   "names": 18511,
-   "bytes": 119726,
-   "detailBytes": 203122,
-   "plainBytes": 289926,
+   "names": 19889,
+   "bytes": 128609,
+   "detailBytes": 213773,
+   "plainBytes": 314355,
    "registrations": 19358,
-   "applications": 1395
+   "applications": 3036
   },
   "41": {
-   "names": 152985,
-   "bytes": 1148953,
-   "detailBytes": 1645684,
-   "plainBytes": 3103509,
+   "names": 169430,
+   "bytes": 1266203,
+   "detailBytes": 1768942,
+   "plainBytes": 3459149,
    "registrations": 152824,
-   "applications": 15056
+   "applications": 34491
   },
   "42": {
-   "names": 82594,
-   "bytes": 495159,
-   "detailBytes": 886722,
-   "plainBytes": 1270396,
+   "names": 90531,
+   "bytes": 542883,
+   "detailBytes": 945689,
+   "plainBytes": 1405477,
    "registrations": 83591,
-   "applications": 9623
+   "applications": 19107
   },
   "43": {
-   "names": 88249,
-   "bytes": 600449,
-   "detailBytes": 951602,
-   "plainBytes": 1606408,
+   "names": 99965,
+   "bytes": 675629,
+   "detailBytes": 1038088,
+   "plainBytes": 1831159,
    "registrations": 87357,
-   "applications": 8629
+   "applications": 22197
   },
   "44": {
-   "names": 56237,
-   "bytes": 423859,
-   "detailBytes": 605439,
-   "plainBytes": 1141793,
+   "names": 62612,
+   "bytes": 467707,
+   "detailBytes": 652898,
+   "plainBytes": 1280145,
    "registrations": 55177,
-   "applications": 5040
+   "applications": 12234
   },
   "45": {
-   "names": 28412,
-   "bytes": 217150,
-   "detailBytes": 307226,
-   "plainBytes": 587112,
+   "names": 31127,
+   "bytes": 237619,
+   "detailBytes": 327843,
+   "plainBytes": 652057,
    "registrations": 28554,
-   "applications": 2485
+   "applications": 5639
   }
  }
 }
