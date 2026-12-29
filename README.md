@@ -24,7 +24,7 @@ Under the light, every hit shows **why** it collides: both names cut into syllab
 
 | | |
 |---|---|
-| Index | 1,909,924 entries (one name in one class) for 1,266,132 distinct names, from 1,787,885 registrations (downloaded on 26 Dec 2026) and 342,619 published applications (29 Dec 2026), from IMPI's public search (Marcanet 2.0) |
+| Index | 2,033,781 entries (one name in one class) for 1,345,897 distinct names, from 1,812,321 registrations (downloaded on 26 Dec 2026, the newest on the 29th) and 469,030 applications without a registration (29 Dec 2026), from IMPI's public search (Marcanet 2.0) |
 | Where the search runs | In the visitor's browser, in a Web Worker. The only requests the page makes are for its own static files; the name typed is not part of any of them (a shareable link carries it after the `#`, which browsers do not send) |
 | Speed | The largest class (35, 227,598 names) is prepared once in about a second and searched in 0.2 to 0.5 s; class 25 (clothing) is searched in under 0.1 s (Node.js 24 on the build machine, `tests/bench.bench.mts`). The page prints its own timing under every result |
 | Hosting | AWS Amplify, static files only, on the free Basic plan |
@@ -82,15 +82,19 @@ npm test           # 85 tests
 npm run build      # static site in dist/
 ```
 
-The index is already in `public/data`. To rebuild it from IMPI (about an hour, 199 requests, one at a time):
+The index is already in `public/data`. To rebuild it from IMPI (about an hour, 280 requests, one at a time):
 
 ```bash
 pip install openpyxl
 python tools/build_index/fetch_impi.py filings
-python tools/build_index/fetch_impi.py pending --from 2022-01 --to 2025-11   # older applications still pending: without them, names already applied for came out green
-python tools/build_index/fetch_impi.py live
+python tools/build_index/fetch_impi.py filed     # every pending application by filing date, the newest ones included: they have no publication date yet
+python tools/build_index/fetch_impi.py live      # last, so that nothing granted in between is missed
 python tools/build_index/build_index.py
 ```
+
+Two kinds of entries are kept but marked as doubtful (a tab and `0` after the name in `cNN.bin`), because the registry still shows them and they have almost certainly ended: applications filed more than five years ago that are still listed as pending, and registrations that expired more than six months ago, which only live if a renewal is still being examined. In `dNN.bin`, a date that starts with `p` is the month the application was filed, not published.
+
+**Measure before you publish an index.** Draw the sample from IMPI by a different route than the one that built the index: a sample taken from the same files always gives zero. That is how 1,950 names filed in November and December 2026 were found missing.
 
 ## Deploy it to your own AWS account
 

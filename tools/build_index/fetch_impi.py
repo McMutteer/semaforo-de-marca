@@ -11,19 +11,27 @@ a pause between requests), and keeps ONLY these public registry fields:
 
 It deliberately drops the owner column while parsing: no owner name is ever written to disk.
 
-Two passes:
-  live      every registration whose expiry date falls in the window (default: from six
-            months ago, which covers the renewal grace period, to eleven years ahead)
+Passes (filings, filed, live; "pending" is kept only to rebuild the index of 29 December 2026):
+  live      every registration whose expiry date falls in the window (default: from nine
+            months ago, six of renewal grace plus the three IMPI may take to grant a renewal,
+            to eleven years ahead; the last month is open-ended). Run it LAST: an application granted between two passes would
+            otherwise be in neither.
   filings   every application published for opposition in the window (default: last 12
             months). Rows without a registration number are applications on file.
   pending   older applications that IMPI still lists as pending ("En trámite") and that have
             no registration number, by the month they were published for opposition. Without
             them the light said green to names already applied for: many Madrid designations
             wait two years or more (found on 29 December 2026).
+  filed     the same pending applications, asked for by the month they were FILED. The newest
+            ones are already in IMPI's search but have no publication date yet, so the two
+            passes above never see them: 1,960 names filed in December 2026 came out green
+            (found on 29 December 2026). It replaces "pending"; "filings" stays because it
+            gives the publication month shown next to each hit.
 
 Usage:
     python fetch_impi.py live    [--from YYYY-MM] [--to YYYY-MM]
     python fetch_impi.py filings [--from YYYY-MM] [--to YYYY-MM]
+    python fetch_impi.py filed   [--from YYYY-MM] [--to YYYY-MM]
 
 Output: data-raw/<pass>/<YYYY-MM>.tsv (one file per month; months already there are skipped,
 so an interrupted run resumes where it stopped).
@@ -47,9 +55,11 @@ import openpyxl
 BASES = ("https://marcanet2.impi.gob.mx", "https://marcanet.impi.gob.mx")
 API = "/ApiBusquedaMarcas"
 PAUSE_SECONDS = 4.0
+EXPORT_LIMIT = 50_000  # IMPI cuts the spreadsheet here and does not say so (seen on 29 December 2026)
 OUT = pathlib.Path(__file__).resolve().parents[2] / "data-raw"
 
-FIELD = {"live": "FECHA_VIGENCIA", "filings": "FECHA_GACETA_OPOSICION", "pending": "FECHA_GACETA_OPOSICION"}
+FIELD = {"live": "FECHA_VIGENCIA", "filings": "FECHA_GACETA_OPOSICION", "pending": "FECHA_GACETA_OPOSICION", "filed": "FECHA_PRESENTACION"}
+ONLY_PENDING = ("pending", "filed")
 PENDING = {"Type": 0, "Field": "FT_ESTATUS_SOLICITUD", "Operator": 0, "Value": "1", "Threshold": None}
 # Columns we keep, by the header text of IMPI's spreadsheet.
 KEEP = ["Expediente", "Tipo de solicitud", "Tipo de marca", "Denominación", "Registro",
@@ -140,15 +150,16 @@ def ym(text: str) -> dt.date:
 def main() -> int:
     today = dt.date.today()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("which", choices=["live", "filings", "pending"])
+    ap.add_argument("which", choices=list(FIELD))
     ap.add_argument("--from", dest="start", type=ym)
     ap.add_argument("--to", dest="end", type=ym)
     a = ap.parse_args()
     if a.which == "live":
-        start = a.start or (today.replace(day=1) - dt.timedelta(days=183)).replace(day=1)
+        start = a.start or (today.replace(day=1) - dt.timedelta(days=270)).replace(day=1)
         end = a.end or dt.date(today.year + 11, today.month, 1)
     else:
-        start = a.start or dt.date(today.year - 1, today.month, 1)
+        # "filed" goes back to August 2016, when IMPI began to publish applications for opposition
+        start = a.start or (dt.date(2016, 8, 1) if a.which == "filed" else dt.date(today.year - 1, today.month, 1))
         end = a.end or today
     folder = OUT / a.which
     folder.mkdir(parents=True, exist_ok=True)
@@ -160,9 +171,11 @@ def main() -> int:
             continue
         first = dt.date(y, m, 1)
         last = dt.date(y, m, calendar.monthrange(y, m)[1])
+        if a.which == "live" and not a.end and (y, m) == (end.year, end.month):
+            last = dt.date(2199, 12, 31)  # a few hundred old registrations carry later expiry dates
         for attempt in (1, 2, 3):
             try:
-                data = export(FIELD[a.which], first, last, [PENDING] if a.which == "pending" else None)
+                data = export(FIELD[a.which], first, last, [PENDING] if a.which in ONLY_PENDING else None)
                 break
             except Exception as e:  # noqa: BLE001 - report and retry with a fresh session
                 print(f"{y}-{m:02d}: attempt {attempt} failed ({type(e).__name__}: {e})", flush=True)
@@ -174,15 +187,20 @@ def main() -> int:
         else:
             print(f"{y}-{m:02d}: giving up; run again later to resume", flush=True)
             return 1
-        n = 0
+        n = got = 0
         tmp = target.with_suffix(".part")
         with tmp.open("w", encoding="utf-8", newline="\n") as f:
             f.write("\t".join(KEEP) + "\n")
             for r in rows(data):
-                if a.which == "pending" and r[KEEP.index("Registro")] not in ("", "0", "-1"):
+                got += 1
+                if a.which in ONLY_PENDING and r[KEEP.index("Registro")] not in ("", "0", "-1"):
                     continue  # already registered: the "live" pass has it
                 f.write("\t".join(r) + "\n")
                 n += 1
+        if got >= EXPORT_LIMIT:
+            tmp.unlink()
+            print(f"{y}-{m:02d}: {got} rows, the most IMPI exports at once: the list is cut. Ask for less than a month.", flush=True)
+            return 1
         tmp.replace(target)
         total += n
         print(f"{y}-{m:02d}: {n} rows", flush=True)
